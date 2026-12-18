@@ -1,0 +1,16 @@
+# build output (the app goes to GitHub Releases, not into the repository)
+build/
+dist/
+*.xcodeproj/
+DerivedData/
+# local logs
+logs/
+*.log
+# macOS
+.DS_Store
+# lab: logs and analysis output hold participant data, never commit them
+lab/logs/
+lab/participants.csv
+lab/analysis/out/
+lab/analysis/.venv/
+__pycache__/

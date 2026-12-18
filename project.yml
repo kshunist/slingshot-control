@@ -1,0 +1,53 @@
+# XcodeGen spec: `xcodegen generate` turns this into SlingshotControl.xcodeproj
+# (regenerate after adding or removing files; build.sh does it).
+name: SlingshotControl
+options:
+  bundleIdPrefix: kr.ac.unist.cse333
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  SlingshotControl:
+    type: application
+    platform: macOS
+    sources: [SlingshotControl]
+    info:
+      path: SlingshotControl/Info.plist
+      properties:
+        CFBundleDisplayName: Slingshot Control
+        LSMinimumSystemVersion: "15.0"
+        LSUIElement: true  # menu bar app: no Dock icon (A7, 2026-12-02)
+        NSHumanReadableCopyright: UNIST CSE333 HCI team project
+    entitlements:
+      path: SlingshotControl/SlingshotControl.entitlements
+      properties: {}  # no App Sandbox: private frameworks, sending keys
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.ac.unist.cse333.SlingshotControl
+        CODE_SIGN_STYLE: Automatic
+        # Personal Team (free Apple ID in Xcode › Settings › Accounts): a
+        # stable signature, so permissions survive rebuilds. Without an
+        # account, set CODE_SIGN_IDENTITY: "-" (Sign to Run Locally).
+        DEVELOPMENT_TEAM: J7RSA2TXVZ
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+    scheme:
+      testTargets: [LogicTests]
+  # the logic alone against the Lab (no app needed): ./build.sh --test
+  LogicTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - SlingshotControl/Logic
+      - Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.ac.unist.cse333.LogicTests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: J7RSA2TXVZ
